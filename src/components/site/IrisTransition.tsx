@@ -9,7 +9,7 @@ const polygon = Array.from({ length: SIDES }, (_, i) => {
 const points = polygon.map(([x, y]) => `${x},${y}`).join(" ");
 // Blade edges: continue each polygon side outward so it reads as overlapping blades.
 const bladeLines = polygon.map(([x, y], i) => {
-  const [px, py] = polygon[(i + SIDES - 1) % SIDES];
+  const [px, py] = polygon[(i + SIDES - 1) % SIDES]!;
   const dx = x - px;
   const dy = y - py;
   return { x1: x, y1: y, x2: x + dx * 6, y2: y + dy * 6 };

@@ -31,7 +31,8 @@ function Portfolio() {
     (dir: number) => {
       if (open === null) return;
       const pos = items.findIndex((x) => x.i === open);
-      setOpen(items[(pos + dir + items.length) % items.length].i);
+      const next = items[(pos + dir + items.length) % items.length];
+      if (next) setOpen(next.i);
     },
     [open, items],
   );

@@ -102,7 +102,7 @@ function ChapterText({ i, p }: { i: number; p: MotionValue<number> }) {
   const opacity = useTransform(p, input, i === 0 ? [1, 1, 0] : [0, 1, 1, 0]);
   const y = useTransform(p, input, i === 0 ? [0, 0, -40] : [40, 0, 0, -40]);
   const filter = useTransform(p, input, i === 0 ? ["blur(0px)", "blur(0px)", "blur(6px)"] : ["blur(6px)", "blur(0px)", "blur(0px)", "blur(6px)"]);
-  const c = CHAPTERS[i];
+  const c = CHAPTERS[i]!;
   return (
     <motion.div style={{ opacity, y, filter }} className="absolute inset-x-0 top-1/2 -translate-y-1/2">
       <p className="hud mb-4 text-primary">Frame {c.frame}</p>
@@ -145,7 +145,7 @@ function LensStory() {
   const finaleOpacity = useTransform(p, [0.93, 1], [0, 1]);
   const finaleY = useTransform(p, [0.93, 1], [30, 0]);
   const progressW = useTransform(p, [0, STORY_END], ["0%", "100%"]);
-  const c = CHAPTERS[chapter];
+  const c = CHAPTERS[chapter]!;
 
   return (
     <section ref={ref} className="relative h-[700vh]">

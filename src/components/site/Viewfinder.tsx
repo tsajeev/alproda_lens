@@ -10,7 +10,7 @@ function Corner({ className }: { className: string }) {
 /** Fixed camera viewfinder HUD framing every page. */
 export function Viewfinder() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const settings = CAMERA_SETTINGS[pathname] ?? CAMERA_SETTINGS["/"];
+  const settings = CAMERA_SETTINGS[pathname] ?? CAMERA_SETTINGS["/"]!;
   const { scrollYProgress } = useScroll();
   const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   const meterX = useTransform(smooth, [0, 1], ["0%", "100%"]);
