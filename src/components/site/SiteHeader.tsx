@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { ApertureMark } from "./ApertureMark";
+import { Button } from "@/components/ui/button";
 import { NAV, STUDIO_NAME } from "@/lib/site";
 
 export function SiteHeader() {
@@ -24,9 +25,13 @@ export function SiteHeader() {
           scrolled ? "bg-background/70 backdrop-blur-md" : "bg-transparent"
         }`}
       >
-        <div className="mx-auto flex h-20 max-w-[1500px] items-center justify-between px-8 md:px-12">
-          <Link to="/" className="group flex items-center gap-3">
-            <motion.span whileHover={{ rotate: 120 }} transition={{ type: "spring", stiffness: 120 }} className="text-primary">
+        <div className="mx-auto flex h-20 max-w-[1500px] items-center justify-between gap-6 px-8 md:px-12">
+          <Link to="/" className="group flex shrink-0 items-center gap-3">
+            <motion.span
+              whileHover={{ rotate: 120 }}
+              transition={{ type: "spring", stiffness: 120 }}
+              className="text-primary"
+            >
               <ApertureMark />
             </motion.span>
             <span className="font-display text-2xl leading-none">{STUDIO_NAME}</span>
@@ -53,15 +58,27 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <button
-            className="hud flex items-center gap-2 md:hidden"
-            onClick={() => setOpen((o) => !o)}
-            aria-expanded={open}
-            aria-label="Menu"
-          >
-            {open ? "Close" : "Menu"}
-            <span className="h-2 w-2 rounded-full bg-primary" />
-          </button>
+          <div className="flex items-center gap-4">
+            <div className="hidden md:block">
+              <Button asChild variant="shutter" className="group px-6">
+                <Link to="/contact">
+                  <span className="h-1.5 w-1.5 rounded-full bg-primary-foreground/90" />
+                  Get a quote
+                  <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                </Link>
+              </Button>
+            </div>
+
+            <button
+              className="hud flex items-center gap-2 md:hidden"
+              onClick={() => setOpen((o) => !o)}
+              aria-expanded={open}
+              aria-label="Menu"
+            >
+              {open ? "Close" : "Menu"}
+              <span className="h-2 w-2 rounded-full bg-primary" />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -87,6 +104,16 @@ export function SiteHeader() {
                 </Link>
               </motion.div>
             ))}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25 + NAV.length * 0.06 }}
+              className="mt-10"
+            >
+              <Button asChild variant="shutter" size="xl">
+                <Link to="/contact">Get a quote</Link>
+              </Button>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
