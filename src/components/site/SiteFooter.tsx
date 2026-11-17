@@ -31,9 +31,9 @@ export function SiteFooter() {
           <div>
             <p className="hud mb-4 text-muted-foreground">Say hello</p>
             <ul className="space-y-2">
-              <li>hello@halideandco.com</li>
-              <li>@halideandco</li>
-              <li className="text-muted-foreground">Vancouver, BC & beyond</li>
+              <li>hello@alproda.com</li>
+              <li>@alproda</li>
+              <li className="text-muted-foreground">Toronto & the GTA</li>
             </ul>
           </div>
         </div>

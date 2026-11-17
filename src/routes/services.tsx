@@ -8,12 +8,12 @@ import { EVENTS } from "@/lib/site";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Events We Photograph — Weddings, Corporate, University Clubs & Private | Halide & Co." },
+      { title: "Events We Photograph — Weddings, Corporate, University Clubs & Private | ALPRODA" },
       {
         name: "description",
         content: "Coverage for weddings, corporate events, university club nights and private celebrations — plus photobooth rental and prints.",
       },
-      { property: "og:title", content: "Events We Photograph — Halide & Co." },
+      { property: "og:title", content: "Events We Photograph — ALPRODA" },
       { property: "og:description", content: "Weddings, corporate events, university clubs and private celebrations. Every room has its own light." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

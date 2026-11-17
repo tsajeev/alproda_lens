@@ -7,9 +7,9 @@ import { EVENTS, PORTFOLIO, type EventKind } from "@/lib/site";
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
     meta: [
-      { title: "Portfolio — Halide & Co. Event Photography" },
+      { title: "Portfolio — ALPRODA Event Photography" },
       { name: "description", content: "Selected frames from weddings, corporate events, university club nights and private parties." },
-      { property: "og:title", content: "Portfolio — Halide & Co." },
+      { property: "og:title", content: "Portfolio — ALPRODA" },
       { property: "og:description", content: "Selected frames from weddings, galas, club nights and candlelit dinners." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

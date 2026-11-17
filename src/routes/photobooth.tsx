@@ -12,13 +12,13 @@ import privateParty from "@/assets/private.jpg";
 export const Route = createFileRoute("/photobooth")({
   head: () => ({
     meta: [
-      { title: "Photobooth — Halide & Co. Event Photography" },
+      { title: "Photobooth — ALPRODA Event Photography" },
       {
         name: "description",
         content:
           "Pull back the curtain, strike four poses and walk away with a printed strip — right in your browser.",
       },
-      { property: "og:title", content: "Photobooth — Halide & Co." },
+      { property: "og:title", content: "Photobooth — ALPRODA" },
       {
         property: "og:description",
         content: "A clickable photobooth: countdown, four frames, one printed strip to download.",

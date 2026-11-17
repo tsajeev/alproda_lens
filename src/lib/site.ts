@@ -7,7 +7,7 @@ import universityGroup from "@/assets/university-group.jpg";
 import privateParty from "@/assets/private.jpg";
 import privateBirthday from "@/assets/private-birthday.jpg";
 
-export const STUDIO_NAME = "Halide & Co.";
+export const STUDIO_NAME = "ALPRODA";
 
 export const NAV = [
   { to: "/about", label: "Story" },

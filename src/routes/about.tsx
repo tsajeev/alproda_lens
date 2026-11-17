@@ -3,18 +3,18 @@ import { motion, useMotionValueEvent, useScroll, useSpring, useTransform, type M
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
-import firstCamera from "@/assets/story-first-camera.jpg";
-import darkroom from "@/assets/story-darkroom.jpg";
-import photographer from "@/assets/story-photographer.jpg";
+import privateBirthday from "@/assets/private-birthday.jpg";
+import walnutBooth from "@/assets/story-walnut-booth.jpg";
 import prints from "@/assets/story-prints.jpg";
+import universityGroup from "@/assets/university-group.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "Our Story — Halide & Co. Event Photography" },
-      { name: "description", content: "Look through the lens: the story of Halide & Co., told one frame at a time." },
-      { property: "og:title", content: "Our Story — Halide & Co." },
-      { property: "og:description", content: "From a borrowed film camera to weddings, galas and club nights — scroll through our lens." },
+      { title: "Our Story — ALPRODA Event Photography" },
+      { name: "description", content: "We believe in the photo you keep. The story of ALPRODA — handcrafted walnut photobooths for Toronto and the GTA." },
+      { property: "og:title", content: "Our Story — ALPRODA" },
+      { property: "og:description", content: "Turning moments into memories — weddings, campuses, private celebrations and brands across Toronto and the GTA." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -26,46 +26,51 @@ export const Route = createFileRoute("/about")({
 const CHAPTERS = [
   {
     frame: "00",
-    title: "Look closer.",
-    body: "Every photograph starts out of focus. Keep scrolling — this is our story, pulled sharp one frame at a time.",
+    kicker: "Our story",
+    title: "We believe in the photo you keep.",
+    body: "ALPRODA began with a simple idea: the best part of any celebration is the people in it — and they deserve better than a blurry phone photo.",
     lens: "50mm",
     f: "f/16",
     dist: "∞",
   },
   {
     frame: "01",
-    title: "A borrowed camera.",
-    body: "It started with a scratched film camera borrowed from a parent's closet and a single roll of 24. Half the frames were blurry. The other half were birthday candles, cousins mid-laugh, a dog leaving the shot. We were hooked.",
-    lens: "50mm",
+    kicker: "Create. Visualize. Share.",
+    title: "Turning moments into memories.",
+    body: "We started ALPRODA to bring people together. There’s something about stepping in front of a camera with friends — the countdown, the laughter, the strip that drops into your hand — that makes a night feel complete.",
+    lens: "35mm",
     f: "f/2.8",
     dist: "1.2m",
   },
   {
     frame: "02",
-    title: "Patience, under red light.",
-    body: "The darkroom taught us that a moment isn't finished when the shutter closes. Waiting for an image to rise from blank paper made us slow down, look harder, and care about every frame.",
-    lens: "35mm",
+    kicker: "Handcrafted",
+    title: "A booth we’d put in any room.",
+    body: "So we built a booth we’d be proud to put in any room: handcrafted in walnut, fitted with professional camera and lighting gear, and run by people who genuinely love events.",
+    lens: "50mm",
     f: "f/2.0",
     dist: "0.8m",
   },
   {
     frame: "03",
-    title: "The first real room.",
-    body: "A friend's wedding. Then a club formal. Then a company's year-end gala. We learned to move through a crowd unseen, read a room before it peaks, and be exactly where the moment was about to happen.",
+    kicker: "Every print, every guest",
+    title: "Designed for the occasion.",
+    body: "Every print is designed for the occasion. Every guest is welcomed like they matter, because they do.",
     lens: "85mm",
     f: "f/1.4",
-    dist: "3m",
+    dist: "0.5m",
   },
   {
     frame: "04",
-    title: "Halide & Co., today.",
-    body: "Now we're a small crew photographing weddings, corporate events, university club nights and private celebrations. Different rooms, same promise: honest, beautiful pictures of people being themselves.",
+    kicker: "Today",
+    title: "Toronto & the GTA.",
+    body: "Today we bring that experience to weddings, campuses, private celebrations and brands across Toronto and the GTA — and we still get excited every time the first strip prints.",
     lens: "24mm",
     f: "f/4.0",
     dist: "∞",
   },
 ];
-const IMAGES = [firstCamera, darkroom, photographer, prints];
+const IMAGES = [privateBirthday, walnutBooth, prints, universityGroup];
 const STORY_END = 0.84;
 const SEG = STORY_END / CHAPTERS.length;
 
@@ -105,8 +110,10 @@ function ChapterText({ i, p }: { i: number; p: MotionValue<number> }) {
   const c = CHAPTERS[i]!;
   return (
     <motion.div style={{ opacity, y, filter }} className="absolute inset-x-0 top-1/2 -translate-y-1/2">
-      <p className="hud mb-4 text-primary">Frame {c.frame}</p>
-      <h2 className="font-display text-5xl leading-[0.95] md:text-6xl xl:text-7xl">{c.title}</h2>
+      <p className="hud mb-4 text-primary">
+        Frame {c.frame} — {c.kicker}
+      </p>
+      <h2 className="font-display text-4xl leading-[0.95] md:text-6xl xl:text-7xl">{c.title}</h2>
       <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground/80">{c.body}</p>
     </motion.div>
   );

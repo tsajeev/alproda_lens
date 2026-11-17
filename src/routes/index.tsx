@@ -9,13 +9,13 @@ import hero from "@/assets/wedding.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Halide & Co. — Event Photography for Weddings, Corporate & Club Nights" },
+      { title: "ALPRODA — Event Photography for Weddings, Corporate & Club Nights" },
       {
         name: "description",
         content:
           "Cinematic event photography for weddings, corporate events, university club nights and private celebrations. Step into our photobooth.",
       },
-      { property: "og:title", content: "Halide & Co. — Event Photography" },
+      { property: "og:title", content: "ALPRODA — Event Photography" },
       {
         property: "og:description",
         content: "Weddings, corporate events, university clubs and private parties — photographed like they deserve to be remembered.",
@@ -72,7 +72,7 @@ function Hero() {
           animate={{ opacity: 1 }}
           transition={{ delay: 1.6 }}
         >
-          ● Event photography — Vancouver & beyond
+          ● Event photography — Toronto & the GTA
         </motion.p>
         <h1 className="font-display max-w-5xl text-[clamp(3.5rem,10vw,10rem)] leading-[0.88]">
           <SplitWords text="Moments," animateOnMount delay={1.4} />
