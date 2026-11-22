@@ -186,9 +186,6 @@ function LensStory() {
                 <span className="h-[18%] w-[18%] rounded-full border border-foreground/40" />
                 <span className="absolute h-px w-[8%] bg-accent" />
                 <span className="absolute h-[8%] w-px bg-accent" />
-                <motion.span style={{ opacity: hintOpacity }} className="hud absolute top-[62%] text-foreground">
-                  ↓ scroll to focus
-                </motion.span>
               </motion.div>
             </div>
           </motion.div>
@@ -204,20 +201,13 @@ function LensStory() {
         {/* Scroll hint — fades away as soon as the visitor starts scrolling */}
         <motion.div
           style={{ opacity: hintOpacity }}
-          className="pointer-events-none absolute inset-x-0 bottom-24 z-30 flex justify-center md:bottom-28"
+          className="pointer-events-none absolute inset-x-0 bottom-20 z-30 flex justify-center"
         >
-          <div className="flex items-center gap-3 rounded-full border border-accent/40 bg-background/70 px-5 py-2.5 backdrop-blur-md">
-            <span className="relative flex h-7 w-[18px] justify-center rounded-full border-2 border-accent/80">
-              <motion.span
-                className="mt-1 h-1.5 w-1 rounded-full bg-accent"
-                animate={{ y: [0, 8, 0], opacity: [1, 0.2, 1] }}
-                transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
-              />
-            </span>
-            <span className="hud text-foreground">Scroll to focus the lens</span>
-            <motion.span animate={{ y: [0, 4, 0] }} transition={{ duration: 1.4, repeat: Infinity }}>
-              <ChevronsDown className="size-4 text-accent" />
+          <div className="flex items-center gap-2 rounded-full bg-background/50 px-3 py-1 text-foreground/60 backdrop-blur-sm">
+            <motion.span animate={{ y: [0, 3, 0] }} transition={{ duration: 1.4, repeat: Infinity }}>
+              <ChevronsDown className="size-3 text-accent/80" />
             </motion.span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em]">Scroll to focus</span>
           </div>
         </motion.div>
 

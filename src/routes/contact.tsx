@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, CalendarDays, Check, CornerDownLeft } from "lucide-react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { STUDIO_NAME } from "@/lib/site";
 import { HOUR_OPTIONS, INCLUDED, QUOTE_EVENTS, estimate, formatCAD, type QuoteEvent } from "@/lib/estimate";
 
@@ -183,41 +185,59 @@ function OkRow({ error, last }: { error: string | null; last?: boolean }) {
 
 /* ------------------------------------------------------------------ */
 
+function toISO(d: Date) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+const fromISO = (v: string) => (v ? new Date(`${v}T12:00:00`) : undefined);
+
 function DateField({ value, min, onChange }: { value: string; min?: string | undefined; onChange: (v: string) => void }) {
-  const ref = useRef<HTMLInputElement>(null);
-  const open = () => {
-    try {
-      ref.current?.showPicker();
-    } catch {
-      ref.current?.focus();
-    }
-  };
+  const [open, setOpen] = useState(false);
+  const selected = fromISO(value);
+  const minDate = fromISO(min ?? "");
   return (
-    <div className="relative max-w-md">
-      <input
-        ref={ref}
-        autoFocus
-        type="date"
-        aria-label="Event date"
-        min={min}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        onClick={open}
-        className={`${bigInput} date-input cursor-pointer pr-20 [color-scheme:dark]`}
-      />
-      <motion.button
-        type="button"
-        onClick={open}
-        aria-label="Open calendar"
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.94 }}
-        animate={value ? {} : { boxShadow: ["0 0 0 0 var(--primary)", "0 0 0 10px transparent"] }}
-        transition={value ? {} : { duration: 1.6, repeat: Infinity }}
-        className="absolute bottom-3 right-0 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow"
-      >
-        <CalendarDays className="!size-7" />
-      </motion.button>
-      <p className="hud mt-3 text-foreground/50">Tap the calendar to pick a day</p>
+    <div className="max-w-md">
+      {/* The calendar button sits on the same row as the typed date, above the underline. */}
+      <div className="flex items-center gap-4 border-b-2 border-foreground/25 pb-3 transition-colors focus-within:border-primary">
+        <input
+          autoFocus
+          type="date"
+          aria-label="Event date"
+          min={min}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="date-input min-w-0 flex-1 border-0 bg-transparent font-display text-3xl text-foreground outline-none [color-scheme:dark] md:text-5xl"
+        />
+        <Popover open={open} onOpenChange={setOpen}>
+          <PopoverTrigger asChild>
+            <motion.button
+              type="button"
+              aria-label="Open calendar"
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.94 }}
+              animate={value ? {} : { boxShadow: ["0 0 0 0 var(--primary)", "0 0 0 10px transparent"] }}
+              transition={value ? {} : { duration: 1.6, repeat: Infinity }}
+              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow"
+            >
+              <CalendarDays className="!size-7" />
+            </motion.button>
+          </PopoverTrigger>
+          <PopoverContent align="end" className="w-auto border-border bg-card p-0">
+            <Calendar
+              mode="single"
+              {...(selected ? { selected } : {})}
+              {...(selected || minDate ? { defaultMonth: (selected ?? minDate)! } : {})}
+              {...(minDate ? { disabled: { before: minDate } } : {})}
+              onSelect={(d) => {
+                if (!d) return;
+                onChange(toISO(d));
+                setOpen(false);
+              }}
+              className="bg-card [--cell-size:2.5rem]"
+            />
+          </PopoverContent>
+        </Popover>
+      </div>
+      <p className="hud mt-3 text-foreground/50">Type it in, or tap the calendar to pick a day</p>
     </div>
   );
 }
@@ -392,8 +412,7 @@ function Quote() {
   const advanceTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
-    const d = new Date();
-    setToday(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`);
+    setToday(toISO(new Date()));
     return () => window.clearTimeout(advanceTimer.current);
   }, []);
 
