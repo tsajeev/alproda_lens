@@ -147,9 +147,6 @@ function Services() {
           <Button asChild variant="shutter" size="xl">
             <Link to="/contact">Check your date</Link>
           </Button>
-          <Button asChild variant="film" size="xl">
-            <Link to="/photobooth">Try the booth</Link>
-          </Button>
         </div>
       </section>
     </>

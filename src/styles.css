@@ -239,3 +239,9 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Quote date field: the custom calendar button replaces the tiny native icon. */
+.date-input::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  cursor: pointer;
+}

@@ -13,7 +13,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Cinematic event photography for weddings, corporate events, university club nights and private celebrations. Step into our photobooth.",
+          "Cinematic event photography for weddings, corporate events, university club nights and private celebrations.",
       },
       { property: "og:title", content: "ALPRODA — Event Photography" },
       {
@@ -92,9 +92,6 @@ function Hero() {
           <div className="flex flex-wrap gap-3">
             <Button asChild variant="shutter" size="xl">
               <Link to="/contact">Book a date</Link>
-            </Button>
-            <Button asChild variant="film" size="xl">
-              <Link to="/photobooth">Try the photobooth</Link>
             </Button>
           </div>
         </motion.div>
@@ -253,42 +250,6 @@ function Process() {
   );
 }
 
-function BoothTeaser() {
-  return (
-    <section className="mx-auto grid max-w-[1500px] items-center gap-16 px-8 py-32 md:grid-cols-2 md:px-12">
-      <Reveal>
-        <Link to="/photobooth" className="group relative mx-auto block aspect-[3/4] max-w-sm">
-          <div className="absolute inset-0 rounded-t-[2rem] bg-card shadow-print" />
-          <div className="absolute inset-x-6 top-6 flex h-12 items-center justify-center rounded-md bg-ink">
-            <span className="font-display text-2xl text-accent">Photobooth</span>
-          </div>
-          <div className="absolute inset-x-6 bottom-6 top-24 overflow-hidden rounded-sm bg-ink">
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="hud text-accent">Smile ✦</span>
-            </div>
-            <div className="curtain absolute inset-y-0 left-0 w-1/2 origin-left transition-transform duration-700 ease-out group-hover:scale-x-[0.3]" />
-            <div className="curtain absolute inset-y-0 right-0 w-1/2 origin-right transition-transform duration-700 ease-out group-hover:scale-x-[0.3]" />
-          </div>
-          <span className="hud absolute -right-4 top-1/2 rotate-90 text-accent">Click to enter</span>
-        </Link>
-      </Reveal>
-      <div>
-        <p className="hud mb-4 text-primary">Interactive</p>
-        <h2 className="font-display text-5xl leading-none md:text-7xl">
-          <SplitWords text="Step into the booth." />
-        </h2>
-        <p className="mt-6 max-w-md text-lg text-muted-foreground">
-          Pull back the curtain, strike four poses and walk away with a printed strip — right in your browser. The same
-          booth we bring to weddings, galas and club nights.
-        </p>
-        <Button asChild variant="shutter" size="xl" className="mt-8">
-          <Link to="/photobooth">Open the curtain</Link>
-        </Button>
-      </div>
-    </section>
-  );
-}
-
 function Home() {
   return (
     <>
@@ -297,7 +258,6 @@ function Home() {
       <EventPanels />
       <ContactSheet />
       <Process />
-      <BoothTeaser />
     </>
   );
 }

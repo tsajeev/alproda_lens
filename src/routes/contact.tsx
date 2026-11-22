@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUp, Check, CornerDownLeft } from "lucide-react";
+import { ArrowDown, ArrowUp, CalendarDays, Check, CornerDownLeft } from "lucide-react";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { STUDIO_NAME } from "@/lib/site";
@@ -183,6 +183,114 @@ function OkRow({ error, last }: { error: string | null; last?: boolean }) {
 
 /* ------------------------------------------------------------------ */
 
+function DateField({ value, min, onChange }: { value: string; min?: string | undefined; onChange: (v: string) => void }) {
+  const ref = useRef<HTMLInputElement>(null);
+  const open = () => {
+    try {
+      ref.current?.showPicker();
+    } catch {
+      ref.current?.focus();
+    }
+  };
+  return (
+    <div className="relative max-w-md">
+      <input
+        ref={ref}
+        autoFocus
+        type="date"
+        aria-label="Event date"
+        min={min}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        onClick={open}
+        className={`${bigInput} date-input cursor-pointer pr-20 [color-scheme:dark]`}
+      />
+      <motion.button
+        type="button"
+        onClick={open}
+        aria-label="Open calendar"
+        whileHover={{ scale: 1.08 }}
+        whileTap={{ scale: 0.94 }}
+        animate={value ? {} : { boxShadow: ["0 0 0 0 var(--primary)", "0 0 0 10px transparent"] }}
+        transition={value ? {} : { duration: 1.6, repeat: Infinity }}
+        className="absolute bottom-3 right-0 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow"
+      >
+        <CalendarDays className="!size-7" />
+      </motion.button>
+      <p className="hud mt-3 text-foreground/50">Tap the calendar to pick a day</p>
+    </div>
+  );
+}
+
+const STEP_NAMES = ["Event", "Date", "Location", "Hours", "Contact"];
+
+function Stepper({
+  step,
+  reachable,
+  a,
+  onGo,
+}: {
+  step: number;
+  reachable: number;
+  a: Answers;
+  onGo: (i: number) => void;
+}) {
+  const summary = [
+    label(a.kind),
+    a.date ? new Date(`${a.date}T12:00:00`).toLocaleDateString("en-CA", { month: "short", day: "numeric" }) : "",
+    a.location.trim(),
+    a.hours ? `${a.hours} hrs` : "",
+    a.name.trim(),
+    "",
+  ];
+  const items = [...STEP_NAMES, "Estimate"];
+  return (
+    <nav aria-label="Quote progress" className="mx-auto w-full max-w-[1200px]">
+      <ol className="grid grid-cols-6 gap-1.5 md:gap-3">
+        {items.map((name, i) => {
+          const current = i === step;
+          const can = i <= reachable && !current;
+          const filled = i < step || (i <= reachable && i < TOTAL && summary[i]);
+          return (
+            <li key={name}>
+              <button
+                type="button"
+                disabled={!can}
+                aria-current={current ? "step" : undefined}
+                onClick={() => onGo(i)}
+                className="group block w-full text-left disabled:cursor-default"
+              >
+                <span className="relative block h-1.5 overflow-hidden rounded-full bg-foreground/15">
+                  <motion.span
+                    className={`absolute inset-y-0 left-0 rounded-full ${current ? "bg-accent" : "bg-primary"}`}
+                    initial={false}
+                    animate={{ width: current ? "100%" : filled ? "100%" : "0%" }}
+                    transition={{ type: "spring", stiffness: 140, damping: 22 }}
+                  />
+                </span>
+                <span
+                  className={`hud mt-2 flex items-center gap-1 transition-colors ${
+                    current ? "text-accent" : can ? "text-foreground/80 group-hover:text-primary" : "text-foreground/35"
+                  }`}
+                >
+                  <span>{i < TOTAL ? i + 1 : "★"}</span>
+                  <span className="hidden sm:inline">{name}</span>
+                </span>
+                <span className="mt-0.5 hidden truncate text-xs text-muted-foreground md:block">
+                  {summary[i] || "\u00a0"}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="hud mt-3 text-foreground/40">Tap any answered step to go back and change it.</p>
+    </nav>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+
 function Estimate({ a, onEdit, onReset }: { a: Answers; onEdit: () => void; onReset: () => void }) {
   const est = estimate(a.kind as QuoteEvent, a.hours);
   const mv = useMotionValue(0);
@@ -340,25 +448,15 @@ function Quote() {
   };
 
   const done = step === TOTAL;
+  // Furthest step the visitor may jump to: every step before it must be answered.
+  let reachable = 0;
+  while (reachable < TOTAL && !validate(reachable, a, today)) reachable++;
 
   return (
-    <div className="relative flex min-h-[100svh] flex-col px-6 pb-28 pt-28 md:px-12 md:pt-32">
-      {/* progress */}
-      <div className="fixed inset-x-0 top-0 z-40 h-1 bg-foreground/10">
-        <motion.div
-          className="h-full bg-primary"
-          animate={{ width: `${(step / TOTAL) * 100}%` }}
-          transition={{ type: "spring", stiffness: 120, damping: 22 }}
-        />
-      </div>
+    <div className="relative flex min-h-[100svh] flex-col px-6 pb-28 pt-24 md:px-12 md:pt-28">
+      <Stepper step={step} reachable={reachable} a={a} onGo={go} />
 
-      <div className="mx-auto w-full max-w-[1200px]">
-        <p className="hud mb-2 text-foreground/45">
-          ● Get a quote {done ? "— complete" : `— ${step} of ${TOTAL} answered`}
-        </p>
-      </div>
-
-      <div className="mx-auto flex w-full max-w-[1200px] flex-1 items-center">
+      <div className="mx-auto mt-10 flex w-full max-w-[1200px] flex-1 items-center">
         <AnimatePresence mode="wait" custom={dir}>
           <motion.div
             key={step}
@@ -391,15 +489,7 @@ function Quote() {
             {step === 1 && (
               <form onSubmit={submit}>
                 <QuestionHead n={2} title={`When is the ${label(a.kind).toLowerCase() || "event"}?`} hint="A rough date works — we'll check availability." />
-                <input
-                  autoFocus
-                  type="date"
-                  aria-label="Event date"
-                  min={today}
-                  value={a.date}
-                  onChange={(e) => set("date", e.target.value)}
-                  className={`${bigInput} max-w-md [color-scheme:dark]`}
-                />
+                <DateField value={a.date} min={today} onChange={(v) => set("date", v)} />
                 {a.date && <p className="hud mt-4 text-accent">{prettyDate(a.date)}</p>}
                 <OkRow error={error} />
               </form>

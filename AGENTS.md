@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Quote pricing and options live only in `src/lib/estimate.ts` (covered by `estimate.test.ts`) — one source so the quote flow and its tests never drift.

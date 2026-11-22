@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { useRef, useState } from "react";
+import { ChevronsDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, SplitWords } from "@/components/site/Reveal";
 import privateBirthday from "@/assets/private-birthday.jpg";
@@ -85,7 +86,7 @@ function LensImage({ src, i, p }: { src: string; i: number; p: MotionValue<numbe
   const { a, b, L } = useChapterRange(i);
   const last = i === IMAGES.length - 1;
   const opacity = useTransform(p, i === 0 ? [0, b - 0.02, b] : last ? [a - 0.02, a] : [a - 0.02, a, b - 0.02, b], i === 0 ? [1, 1, 0] : last ? [0, 1] : [0, 1, 1, 0]);
-  const focusIn = i === 0 ? a + L * 0.62 : a + L * 0.42;
+  const focusIn = i === 0 ? a + L * 0.22 : a + L * 0.28;
   const blur = useTransform(p, last ? [a, focusIn] : [a, focusIn, b - L * 0.12, b], last ? [18, 0] : [i === 0 ? 22 : 18, 0, 0, 12]);
   const filter = useTransform(blur, (v) => `blur(${v}px)`);
   const scale = useTransform(p, [a, b], [1.18, 1.02]);
@@ -140,12 +141,13 @@ function RingText({ items, radius, className }: { items: string[]; radius: numbe
 function LensStory() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const p = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.3 });
+  const p = useSpring(scrollYProgress, { stiffness: 220, damping: 32, mass: 0.25 });
   const [chapter, setChapter] = useState(0);
   useMotionValueEvent(scrollYProgress, "change", (v) => setChapter(Math.min(CHAPTERS.length - 1, Math.floor(v / SEG))));
 
-  const focusRing = useTransform(p, [0, 1], [0, 320]);
-  const apertureRing = useTransform(p, [0, 1], [0, -200]);
+  const focusRing = useTransform(p, [0, 1], [0, 540]);
+  const apertureRing = useTransform(p, [0, 1], [0, -320]);
+  const hintOpacity = useTransform(scrollYProgress, [0, 0.035], [1, 0]);
   const lensScale = useTransform(p, [STORY_END, 1], [1, 4.2]);
   const ringsOpacity = useTransform(p, [STORY_END, STORY_END + 0.06], [1, 0]);
   const textOpacity = useTransform(p, [STORY_END - 0.01, STORY_END + 0.04], [1, 0]);
@@ -155,7 +157,7 @@ function LensStory() {
   const c = CHAPTERS[chapter]!;
 
   return (
-    <section ref={ref} className="relative h-[700vh]">
+    <section ref={ref} className="relative h-[480vh]">
       <div className="sticky top-0 h-screen overflow-hidden">
         <div className="mx-auto grid h-full max-w-[1500px] grid-rows-[auto_1fr] items-center gap-6 px-8 pt-24 md:grid-cols-[1.1fr_1fr] md:grid-rows-1 md:gap-16 md:px-12 md:pt-0">
           {/* The lens */}
@@ -184,6 +186,9 @@ function LensStory() {
                 <span className="h-[18%] w-[18%] rounded-full border border-foreground/40" />
                 <span className="absolute h-px w-[8%] bg-accent" />
                 <span className="absolute h-[8%] w-px bg-accent" />
+                <motion.span style={{ opacity: hintOpacity }} className="hud absolute top-[62%] text-foreground">
+                  ↓ scroll to focus
+                </motion.span>
               </motion.div>
             </div>
           </motion.div>
@@ -195,6 +200,26 @@ function LensStory() {
             ))}
           </motion.div>
         </div>
+
+        {/* Scroll hint — fades away as soon as the visitor starts scrolling */}
+        <motion.div
+          style={{ opacity: hintOpacity }}
+          className="pointer-events-none absolute inset-x-0 bottom-24 z-30 flex justify-center md:bottom-28"
+        >
+          <div className="flex items-center gap-3 rounded-full border border-accent/40 bg-background/70 px-5 py-2.5 backdrop-blur-md">
+            <span className="relative flex h-7 w-[18px] justify-center rounded-full border-2 border-accent/80">
+              <motion.span
+                className="mt-1 h-1.5 w-1 rounded-full bg-accent"
+                animate={{ y: [0, 8, 0], opacity: [1, 0.2, 1] }}
+                transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+              />
+            </span>
+            <span className="hud text-foreground">Scroll to focus the lens</span>
+            <motion.span animate={{ y: [0, 4, 0] }} transition={{ duration: 1.4, repeat: Infinity }}>
+              <ChevronsDown className="size-4 text-accent" />
+            </motion.span>
+          </div>
+        </motion.div>
 
         {/* Lens readouts */}
         <motion.div style={{ opacity: textOpacity }} className="hud absolute left-8 top-24 hidden flex-col gap-1 text-foreground/70 md:left-12 md:flex">

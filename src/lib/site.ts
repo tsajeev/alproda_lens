@@ -13,8 +13,6 @@ export const NAV = [
   { to: "/about", label: "Story" },
   { to: "/services", label: "Events" },
   { to: "/portfolio", label: "Work" },
-  { to: "/photobooth", label: "Photobooth" },
-  { to: "/contact", label: "Book" },
 ] as const;
 
 /** Viewfinder readouts shown per page — purely decorative camera settings. */
@@ -23,7 +21,6 @@ export const CAMERA_SETTINGS: Record<string, { lens: string; f: string; s: strin
   "/about": { lens: "50mm", f: "f/1.4", s: "1/125", iso: "ISO 800" },
   "/services": { lens: "24mm", f: "f/2.8", s: "1/200", iso: "ISO 640" },
   "/portfolio": { lens: "85mm", f: "f/2.0", s: "1/500", iso: "ISO 200" },
-  "/photobooth": { lens: "28mm", f: "f/5.6", s: "1/60", iso: "ISO 1600" },
   "/contact": { lens: "50mm", f: "f/4.0", s: "1/160", iso: "ISO 400" },
 };
 
