@@ -410,6 +410,7 @@ function Quote() {
   const [error, setError] = useState<string | null>(null);
   const [today, setToday] = useState<string>();
   const advanceTimer = useRef<number | undefined>(undefined);
+  const estimateTracked = useRef(false);
 
   useEffect(() => {
     setToday(toISO(new Date()));
@@ -423,11 +424,15 @@ function Quote() {
 
   const go = useCallback(
     (to: number) => {
+      if (to === TOTAL && !estimateTracked.current && Array.from({ length: TOTAL }, (_, i) => validate(i, a, today)).every((error) => error === null)) {
+        window.__lovableEvents?.track?.("project.quote_estimate_reached");
+        estimateTracked.current = true;
+      }
       setDir(to > step ? 1 : -1);
       setError(null);
       setStep(Math.max(0, Math.min(TOTAL, to)));
     },
-    [step],
+    [a, step, today],
   );
 
   const next = useCallback(() => {
@@ -608,6 +613,7 @@ function Quote() {
                 a={a}
                 onEdit={() => go(0)}
                 onReset={() => {
+                  estimateTracked.current = false;
                   setA(EMPTY);
                   go(0);
                 }}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.quote_estimate_reached": {
+      "event_schema_version": 1,
+      "description": "A visitor completes the quote questions and reaches the sample estimate, once per quote flow.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    }
+  }
+}

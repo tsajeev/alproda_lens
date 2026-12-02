@@ -31,3 +31,4 @@ use the editor.
 
 ## Project rules
 - Quote pricing and options live only in `src/lib/estimate.ts` (covered by `estimate.test.ts`) — one source so the quote flow and its tests never drift.
+- Emit quote-completion analytics directly in the existing successful step-transition handler, once per flow with no answer properties — keeps every completion path covered without collecting contact details.
