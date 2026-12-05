@@ -90,10 +90,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "ALPRODA — Event Photography" },
-      { name: "description", content: "Event photography for weddings, corporate events, university clubs and private celebrations." },
+      {
+        name: "description",
+        content:
+          "Event photography for weddings, corporate events, university clubs and private celebrations.",
+      },
       { name: "author", content: "ALPRODA" },
       { property: "og:title", content: "ALPRODA — Event Photography" },
-      { property: "og:description", content: "Event photography for weddings, corporate events, university clubs and private celebrations." },
+      {
+        property: "og:description",
+        content:
+          "Event photography for weddings, corporate events, university clubs and private celebrations.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
