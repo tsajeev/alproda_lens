@@ -1,6 +1,4 @@
-# Through The Moment Lens
-
-make a unique looking website with react and javascript for event photography website. The main events are weddings, corporate events, university club events and private events. The website should include motion design and smooth animations. One idea could be navigating through the lens of a camera in the about page while you're telling the story or throughout the website. Another idea could be having a photobooth thats clickable.  The story contents are in the about page.
+# ALPRODA
 
 This project was built with [Lovable](https://lovable.dev).
 
