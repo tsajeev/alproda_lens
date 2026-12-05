@@ -7,7 +7,14 @@ import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { STUDIO_NAME } from "@/lib/site";
-import { HOUR_OPTIONS, INCLUDED, QUOTE_EVENTS, estimate, formatCAD, type QuoteEvent } from "@/lib/estimate";
+import {
+  HOUR_OPTIONS,
+  INCLUDED,
+  QUOTE_EVENTS,
+  estimate,
+  formatCAD,
+  type QuoteEvent,
+} from "@/lib/estimate";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -21,7 +28,8 @@ export const Route = createFileRoute("/contact")({
       { property: "og:title", content: "Get a Quote — ALPRODA" },
       {
         property: "og:description",
-        content: "Answer five questions and see a sample estimate for your event in Toronto & the GTA.",
+        content:
+          "Answer five questions and see a sample estimate for your event in Toronto & the GTA.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -44,7 +52,15 @@ type Answers = {
   email: string;
   phone: string;
 };
-const EMPTY: Answers = { kind: "", date: "", location: "", hours: 0, name: "", email: "", phone: "" };
+const EMPTY: Answers = {
+  kind: "",
+  date: "",
+  location: "",
+  hours: 0,
+  name: "",
+  email: "",
+  phone: "",
+};
 
 const contactSchema = z.object({
   name: z.string().trim().min(1, "Tell us your name").max(100, "That name is a little long"),
@@ -78,7 +94,12 @@ function validate(step: number, a: Answers, today?: string): string | null {
 const label = (k: Answers["kind"]) => QUOTE_EVENTS.find((e) => e.id === k)?.label ?? "";
 const prettyDate = (d: string) =>
   d
-    ? new Date(`${d}T12:00:00`).toLocaleDateString("en-CA", { weekday: "short", month: "long", day: "numeric", year: "numeric" })
+    ? new Date(`${d}T12:00:00`).toLocaleDateString("en-CA", {
+        weekday: "short",
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+      })
     : "";
 
 function mailto(a: Answers) {
@@ -108,7 +129,9 @@ function QuestionHead({ n, title, hint }: { n: number; title: string; hint?: str
       <p className="hud mb-3 flex items-center gap-2 text-primary">
         <span>{n}</span>
         <span aria-hidden>→</span>
-        <span className="text-foreground/50">Question {n} of {TOTAL}</span>
+        <span className="text-foreground/50">
+          Question {n} of {TOTAL}
+        </span>
       </p>
       <h2 className="font-display text-4xl leading-[1] md:text-6xl">{title}</h2>
       {hint && <p className="mt-3 text-lg text-muted-foreground">{hint}</p>}
@@ -138,12 +161,16 @@ function Choice({
       animate={on ? { scale: [1, 1.02, 1] } : {}}
       transition={{ duration: 0.3 }}
       className={`group flex w-full items-center gap-4 rounded-md border px-4 py-3 text-left transition-colors ${
-        on ? "border-primary bg-primary/15" : "border-foreground/20 bg-card/50 hover:border-foreground/50"
+        on
+          ? "border-primary bg-primary/15"
+          : "border-foreground/20 bg-card/50 hover:border-foreground/50"
       }`}
     >
       <span
         className={`hud flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border ${
-          on ? "border-primary bg-primary text-primary-foreground" : "border-foreground/30 text-foreground/70"
+          on
+            ? "border-primary bg-primary text-primary-foreground"
+            : "border-foreground/30 text-foreground/70"
         }`}
       >
         {letter}
@@ -164,7 +191,8 @@ function OkRow({ error, last }: { error: string | null; last?: boolean }) {
         {last ? "See my estimate" : "OK"} <Check />
       </Button>
       <span className="hud hidden items-center gap-1 text-foreground/45 sm:flex">
-        press <span className="text-foreground/75">Enter</span> <CornerDownLeft className="!size-3" />
+        press <span className="text-foreground/75">Enter</span>{" "}
+        <CornerDownLeft className="!size-3" />
       </span>
       <AnimatePresence>
         {error && (
@@ -190,7 +218,15 @@ function toISO(d: Date) {
 }
 const fromISO = (v: string) => (v ? new Date(`${v}T12:00:00`) : undefined);
 
-function DateField({ value, min, onChange }: { value: string; min?: string | undefined; onChange: (v: string) => void }) {
+function DateField({
+  value,
+  min,
+  onChange,
+}: {
+  value: string;
+  min?: string | undefined;
+  onChange: (v: string) => void;
+}) {
   const [open, setOpen] = useState(false);
   const selected = fromISO(value);
   const minDate = fromISO(min ?? "");
@@ -214,7 +250,9 @@ function DateField({ value, min, onChange }: { value: string; min?: string | und
               aria-label="Open calendar"
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.94 }}
-              animate={value ? {} : { boxShadow: ["0 0 0 0 var(--primary)", "0 0 0 10px transparent"] }}
+              animate={
+                value ? {} : { boxShadow: ["0 0 0 0 var(--primary)", "0 0 0 10px transparent"] }
+              }
               transition={value ? {} : { duration: 1.6, repeat: Infinity }}
               className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow"
             >
@@ -257,7 +295,12 @@ function Stepper({
 }) {
   const summary = [
     label(a.kind),
-    a.date ? new Date(`${a.date}T12:00:00`).toLocaleDateString("en-CA", { month: "short", day: "numeric" }) : "",
+    a.date
+      ? new Date(`${a.date}T12:00:00`).toLocaleDateString("en-CA", {
+          month: "short",
+          day: "numeric",
+        })
+      : "",
     a.location.trim(),
     a.hours ? `${a.hours} hrs` : "",
     a.name.trim(),
@@ -290,7 +333,11 @@ function Stepper({
                 </span>
                 <span
                   className={`hud mt-2 flex items-center gap-1 transition-colors ${
-                    current ? "text-accent" : can ? "text-foreground/80 group-hover:text-primary" : "text-foreground/35"
+                    current
+                      ? "text-accent"
+                      : can
+                        ? "text-foreground/80 group-hover:text-primary"
+                        : "text-foreground/35"
                   }`}
                 >
                   <span>{i < TOTAL ? i + 1 : "★"}</span>
@@ -337,7 +384,9 @@ function Estimate({ a, onEdit, onReset }: { a: Answers; onEdit: () => void; onRe
         </h2>
         <div className="mt-10">
           <span className="hud text-foreground/50">Estimated total</span>
-          <motion.p className="font-display text-[clamp(4rem,12vw,9rem)] leading-none text-primary">{shown}</motion.p>
+          <motion.p className="font-display text-[clamp(4rem,12vw,9rem)] leading-none text-primary">
+            {shown}
+          </motion.p>
           <p className="mt-2 text-muted-foreground">
             {a.hours} hours × {formatCAD(est.rate)}/hr · {label(a.kind)}
           </p>
@@ -388,10 +437,18 @@ function Estimate({ a, onEdit, onReset }: { a: Answers; onEdit: () => void; onRe
             <a href={mailto(a)}>Send to {STUDIO_NAME}</a>
           </Button>
           <div className="flex gap-3">
-            <Button variant="ghost" className="flex-1 text-ink/70 hover:bg-ink/5 hover:text-ink" onClick={onEdit}>
+            <Button
+              variant="ghost"
+              className="flex-1 text-ink/70 hover:bg-ink/5 hover:text-ink"
+              onClick={onEdit}
+            >
               Edit answers
             </Button>
-            <Button variant="ghost" className="flex-1 text-ink/70 hover:bg-ink/5 hover:text-ink" onClick={onReset}>
+            <Button
+              variant="ghost"
+              className="flex-1 text-ink/70 hover:bg-ink/5 hover:text-ink"
+              onClick={onReset}
+            >
               Start over
             </Button>
           </div>
@@ -424,7 +481,13 @@ function Quote() {
 
   const go = useCallback(
     (to: number) => {
-      if (to === TOTAL && !estimateTracked.current && Array.from({ length: TOTAL }, (_, i) => validate(i, a, today)).every((error) => error === null)) {
+      if (
+        to === TOTAL &&
+        !estimateTracked.current &&
+        Array.from({ length: TOTAL }, (_, i) => validate(i, a, today)).every(
+          (error) => error === null,
+        )
+      ) {
         window.__lovableEvents?.track?.("project.quote_estimate_reached");
         estimateTracked.current = true;
       }
@@ -458,7 +521,8 @@ function Quote() {
     const i = LETTERS.indexOf(e.key.toUpperCase());
     if (step === 0 && i >= 0 && i < QUOTE_EVENTS.length) choose("kind", QUOTE_EVENTS[i]!.id);
     else if (step === 3 && i >= 0 && i < HOUR_OPTIONS.length) choose("hours", HOUR_OPTIONS[i]!);
-    else if (e.key === "Enter" && step < TOTAL && t.tagName !== "BUTTON" && t.tagName !== "A") next();
+    else if (e.key === "Enter" && step < TOTAL && t.tagName !== "BUTTON" && t.tagName !== "A")
+      next();
   };
   useEffect(() => {
     const h = (e: KeyboardEvent) => keyRef.current(e);
@@ -493,7 +557,11 @@ function Quote() {
           >
             {step === 0 && (
               <form onSubmit={submit}>
-                <QuestionHead n={1} title="What kind of event are we shooting?" hint="Pick one — or press A, B, C or D." />
+                <QuestionHead
+                  n={1}
+                  title="What kind of event are we shooting?"
+                  hint="Pick one — or press A, B, C or D."
+                />
                 <div className="grid max-w-xl gap-3">
                   {QUOTE_EVENTS.map((ev, i) => (
                     <Choice
@@ -512,7 +580,11 @@ function Quote() {
 
             {step === 1 && (
               <form onSubmit={submit}>
-                <QuestionHead n={2} title={`When is the ${label(a.kind).toLowerCase() || "event"}?`} hint="A rough date works — we'll check availability." />
+                <QuestionHead
+                  n={2}
+                  title={`When is the ${label(a.kind).toLowerCase() || "event"}?`}
+                  hint="A rough date works — we'll check availability."
+                />
                 <DateField value={a.date} min={today} onChange={(v) => set("date", v)} />
                 {a.date && <p className="hud mt-4 text-accent">{prettyDate(a.date)}</p>}
                 <OkRow error={error} />
@@ -521,7 +593,11 @@ function Quote() {
 
             {step === 2 && (
               <form onSubmit={submit}>
-                <QuestionHead n={3} title="Where's it happening?" hint="Venue name, city — whatever you know so far." />
+                <QuestionHead
+                  n={3}
+                  title="Where's it happening?"
+                  hint="Venue name, city — whatever you know so far."
+                />
                 <input
                   autoFocus
                   type="text"
@@ -550,7 +626,11 @@ function Quote() {
 
             {step === 3 && (
               <form onSubmit={submit}>
-                <QuestionHead n={4} title="How many hours do you need us?" hint="Most parties book 3–4. Press A–F to pick." />
+                <QuestionHead
+                  n={4}
+                  title="How many hours do you need us?"
+                  hint="Most parties book 3–4. Press A–F to pick."
+                />
                 <div className="grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-3">
                   {HOUR_OPTIONS.map((h, i) => (
                     <Choice
@@ -568,7 +648,11 @@ function Quote() {
 
             {step === 4 && (
               <form onSubmit={submit}>
-                <QuestionHead n={5} title="Last one — how do we reach you?" hint="We'll send your quote here. No spam, ever." />
+                <QuestionHead
+                  n={5}
+                  title="Last one — how do we reach you?"
+                  hint="We'll send your quote here. No spam, ever."
+                />
                 <div className="grid gap-8">
                   <input
                     autoFocus

@@ -18,7 +18,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "ALPRODA — Event Photography" },
       {
         property: "og:description",
-        content: "Weddings, corporate events, university clubs and private parties — photographed like they deserve to be remembered.",
+        content:
+          "Weddings, corporate events, university clubs and private parties — photographed like they deserve to be remembered.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -62,10 +63,15 @@ function Hero() {
         transition={{ duration: 2.4, delay: 1, times: [0, 0.45, 1] }}
       >
         <span className="absolute inset-0 border border-accent" />
-        <span className="hud absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-accent">AF·LOCK</span>
+        <span className="hud absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-accent">
+          AF·LOCK
+        </span>
       </motion.div>
 
-      <motion.div style={{ y: textY, opacity: fade }} className="relative z-10 mx-auto flex h-full max-w-[1500px] flex-col justify-end px-8 pb-24 md:px-12 md:pb-28">
+      <motion.div
+        style={{ y: textY, opacity: fade }}
+        className="relative z-10 mx-auto flex h-full max-w-[1500px] flex-col justify-end px-8 pb-24 md:px-12 md:pb-28"
+      >
         <motion.p
           className="hud mb-6 text-accent"
           initial={{ opacity: 0 }}
@@ -77,7 +83,12 @@ function Hero() {
         <h1 className="font-display max-w-5xl text-[clamp(3.5rem,10vw,10rem)] leading-[0.88]">
           <SplitWords text="Moments," animateOnMount delay={1.4} />
           <br />
-          <SplitWords text="developed." animateOnMount delay={1.6} className="italic text-primary" />
+          <SplitWords
+            text="developed."
+            animateOnMount
+            delay={1.6}
+            className="italic text-primary"
+          />
         </h1>
         <motion.div
           className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
@@ -86,8 +97,8 @@ function Hero() {
           transition={{ delay: 2.1, duration: 0.8 }}
         >
           <p className="max-w-md text-lg text-foreground/80">
-            Weddings, corporate events, university club nights and private parties — photographed like they deserve
-            to be remembered.
+            Weddings, corporate events, university club nights and private parties — photographed
+            like they deserve to be remembered.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button asChild variant="shutter" size="xl">
@@ -107,7 +118,10 @@ function Marquee() {
     <section className="overflow-hidden border-y border-border py-8" aria-label="Event types">
       <div className="flex w-max animate-marquee gap-12">
         {row.map((t, i) => (
-          <span key={i} className={`font-display whitespace-nowrap text-6xl md:text-8xl ${i % 2 ? "text-outline" : ""}`}>
+          <span
+            key={i}
+            className={`font-display whitespace-nowrap text-6xl md:text-8xl ${i % 2 ? "text-outline" : ""}`}
+          >
             {t} <span className="text-primary">✦</span>
           </span>
         ))}
@@ -127,7 +141,10 @@ function EventPanels() {
             <SplitWords text="Four kinds of rooms." />
           </h2>
         </div>
-        <p className="max-w-sm text-muted-foreground">Hover a frame to pull it into focus. Each room has its own light, its own pace, and its own story.</p>
+        <p className="max-w-sm text-muted-foreground">
+          Hover a frame to pull it into focus. Each room has its own light, its own pace, and its
+          own story.
+        </p>
       </div>
 
       <div className="flex h-[640px] flex-col gap-3 md:h-[560px] md:flex-row">
@@ -152,14 +169,19 @@ function EventPanels() {
                 width={1600}
                 height={1072}
                 className="absolute inset-0 h-full w-full object-cover"
-                animate={{ filter: isActive ? "blur(0px) grayscale(0)" : "blur(4px) grayscale(0.9)", scale: isActive ? 1 : 1.15 }}
+                animate={{
+                  filter: isActive ? "blur(0px) grayscale(0)" : "blur(4px) grayscale(0.9)",
+                  scale: isActive ? 1 : 1.15,
+                }}
                 transition={{ duration: 0.8, ease: EASE }}
               />
               <div className="absolute inset-0 bg-fade-up" />
               <div className="relative flex h-full flex-col justify-between p-6">
                 <span className="hud text-accent">{e.index}</span>
                 <div>
-                  <h3 className={`font-display leading-none transition-all duration-700 ${isActive ? "text-5xl md:text-6xl" : "text-3xl md:[writing-mode:vertical-rl] md:rotate-180"}`}>
+                  <h3
+                    className={`font-display leading-none transition-all duration-700 ${isActive ? "text-5xl md:text-6xl" : "text-3xl md:[writing-mode:vertical-rl] md:rotate-180"}`}
+                  >
                     {e.title}
                   </h3>
                   <motion.div
@@ -169,7 +191,11 @@ function EventPanels() {
                     className="overflow-hidden"
                   >
                     <p className="mt-3 max-w-md text-foreground/80">{e.description}</p>
-                    <Link to="/services" hash={e.id} className="hud mt-4 inline-block text-accent hover:underline">
+                    <Link
+                      to="/services"
+                      hash={e.id}
+                      className="hud mt-4 inline-block text-accent hover:underline"
+                    >
                       See coverage →
                     </Link>
                   </motion.div>
@@ -193,7 +219,7 @@ function ContactSheet() {
     <section ref={ref} className="relative h-[300vh]">
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
         <div className="mx-auto mb-10 w-full max-w-[1500px] px-8 md:px-12">
-          <p className="hud mb-3 text-primary">Contact sheet · Roll 07</p>
+          {/* <p className="hud mb-3 text-primary">Contact sheet · Roll 07</p> */}
           <h2 className="font-display text-5xl md:text-7xl">Recent frames</h2>
         </div>
         <motion.div style={{ x }} className="flex w-max flex-col bg-ink py-3 shadow-print">
@@ -201,11 +227,18 @@ function ContactSheet() {
           <div className="flex gap-3 px-3 py-3">
             {frames.map((f, i) => (
               <figure key={i} className="group relative h-[42vh] w-[56vh] shrink-0 overflow-hidden">
-                <img src={f.src} alt={f.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <img
+                  src={f.src}
+                  alt={f.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
                 <figcaption className="hud absolute bottom-2 left-2 text-accent opacity-0 transition-opacity group-hover:opacity-100">
                   {f.title}
                 </figcaption>
-                <span className="hud absolute -bottom-0 right-2 text-accent/80">{String(i + 12).padStart(2, "0")}A</span>
+                <span className="hud absolute -bottom-0 right-2 text-accent/80">
+                  {String(i + 12).padStart(2, "0")}A
+                </span>
               </figure>
             ))}
           </div>
@@ -232,15 +265,21 @@ function Process() {
     <section className="relative overflow-hidden px-8 py-32 md:px-12">
       <div className="absolute inset-0 bg-safelight" />
       <div className="relative mx-auto max-w-[1500px]">
-        <p className="hud mb-4 text-primary">How it works</p>
+        {/* <p className="hud mb-4 text-primary">How it works</p> */}
         <h2 className="font-display mb-16 max-w-3xl text-5xl leading-none md:text-7xl">
-          <SplitWords text="From first call to final print." />
+          <SplitWords text="How it works" />
         </h2>
         <div className="grid gap-px overflow-hidden rounded-md border border-border bg-border md:grid-cols-4">
           {steps.map((s, i) => (
-            <Reveal key={s.k} delay={i * 0.12} className="group bg-background p-8 transition-colors duration-500 hover:bg-card">
+            <Reveal
+              key={s.k}
+              delay={i * 0.12}
+              className="group bg-background p-8 transition-colors duration-500 hover:bg-card"
+            >
               <span className="hud text-accent">Step 0{i + 1}</span>
-              <h3 className="font-display mt-10 text-5xl transition-colors group-hover:text-primary">{s.k}.</h3>
+              <h3 className="font-display mt-10 text-5xl transition-colors group-hover:text-primary">
+                {s.k}.
+              </h3>
               <p className="mt-4 text-muted-foreground">{s.d}</p>
             </Reveal>
           ))}
