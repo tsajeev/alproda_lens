@@ -11,10 +11,15 @@ export const Route = createFileRoute("/services")({
       { title: "Events We Photograph — Weddings, Corporate, University Clubs & Private | ALPRODA" },
       {
         name: "description",
-        content: "Coverage for weddings, corporate events, university club nights and private celebrations — plus photobooth rental and prints.",
+        content:
+          "Coverage for weddings, corporate events, university club nights and private celebrations — plus photobooth rental and prints.",
       },
       { property: "og:title", content: "Events We Photograph — ALPRODA" },
-      { property: "og:description", content: "Weddings, corporate events, university clubs and private celebrations. Every room has its own light." },
+      {
+        property: "og:description",
+        content:
+          "Weddings, corporate events, university clubs and private celebrations. Every room has its own light.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -32,7 +37,9 @@ function EventBlock({ e, flip }: { e: (typeof EVENTS)[number]; flip: boolean }) 
 
   return (
     <div id={e.id} ref={ref} className="scroll-mt-28 py-20 md:py-28">
-      <div className={`grid items-center gap-12 md:grid-cols-2 md:gap-20 ${flip ? "md:[&>*:first-child]:order-2" : ""}`}>
+      <div
+        className={`grid items-center gap-12 md:grid-cols-2 md:gap-20 ${flip ? "md:[&>*:first-child]:order-2" : ""}`}
+      >
         <div className="relative">
           <motion.div
             className="relative aspect-[4/3] overflow-hidden rounded-md"
@@ -41,14 +48,27 @@ function EventBlock({ e, flip }: { e: (typeof EVENTS)[number]; flip: boolean }) 
             viewport={{ once: true, margin: "-15% 0px" }}
             transition={{ duration: 1.2, ease: EASE }}
           >
-            <motion.img style={{ y: imgY, scale: 1.2 }} src={e.image} alt={e.title} loading="lazy" width={1600} height={1072} className="h-full w-full object-cover" />
+            <motion.img
+              style={{ y: imgY, scale: 1.2 }}
+              src={e.image}
+              alt={e.title}
+              loading="lazy"
+              width={1600}
+              height={1072}
+              className="h-full w-full object-cover"
+            />
             <span className="hud absolute left-4 top-4 text-accent">● {e.index} / 04</span>
           </motion.div>
           <motion.div
             style={{ y: detailY }}
             className={`absolute -bottom-12 hidden w-40 overflow-hidden border-4 border-paper shadow-print md:block lg:w-48 ${flip ? "-left-8" : "-right-8"}`}
           >
-            <img src={e.detail} alt="" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+            <img
+              src={e.detail}
+              alt=""
+              loading="lazy"
+              className="aspect-[4/5] w-full object-cover"
+            />
           </motion.div>
         </div>
 
@@ -75,7 +95,10 @@ function EventBlock({ e, flip }: { e: (typeof EVENTS)[number]; flip: boolean }) 
               <p className="hud mb-3 text-muted-foreground">Perfect for</p>
               <div className="flex flex-wrap gap-2">
                 {e.bestFor.map((b) => (
-                  <span key={b} className="hud rounded-full border border-border px-3 py-1.5 text-foreground/80">
+                  <span
+                    key={b}
+                    className="hud rounded-full border border-border px-3 py-1.5 text-foreground/80"
+                  >
                     {b}
                   </span>
                 ))}
@@ -90,8 +113,14 @@ function EventBlock({ e, flip }: { e: (typeof EVENTS)[number]; flip: boolean }) 
 
 function Services() {
   const extras = [
-    { t: "Photobooth rental", d: "Our vintage-style booth with instant prints, props and a custom strip design." },
-    { t: "Same-night sneak peeks", d: "A handful of edited frames delivered before the last guest leaves." },
+    {
+      t: "Photobooth rental",
+      d: "Our vintage-style booth with instant prints, props and a custom strip design.",
+    },
+    {
+      t: "Same-night sneak peeks",
+      d: "A handful of edited frames delivered before the last guest leaves.",
+    },
     { t: "Albums & prints", d: "Lay-flat albums, framed prints and keepsake boxes, made to last." },
   ];
   return (
@@ -135,7 +164,10 @@ function Services() {
         <div className="grid gap-4 md:grid-cols-3">
           {extras.map((x, i) => (
             <Reveal key={x.t} delay={i * 0.1}>
-              <motion.div whileHover={{ y: -8, rotate: i % 2 ? 1 : -1 }} className="h-full rounded-md bg-paper p-8 text-paper-foreground shadow-print">
+              <motion.div
+                whileHover={{ y: -8, rotate: i % 2 ? 1 : -1 }}
+                className="h-full rounded-md bg-paper p-8 text-paper-foreground shadow-print"
+              >
                 <span className="hud opacity-60">Extra 0{i + 1}</span>
                 <h3 className="font-display mt-10 text-4xl">{x.t}</h3>
                 <p className="mt-3 opacity-80">{x.d}</p>
